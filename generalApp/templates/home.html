@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home Page</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; }
+        h1 { margin-top: 20px; }
+        img { margin-top: 20px; border: 2px solid #333; }
+    </style>
+</head>
+<h1>Home Page</h1>
+
+<h2>Use Webcam</h2>
+<img src="{{ url_for('home.video_feed') }}" width="640" height="480">
+
+<h2>Or Upload an Image</h2>
+<form method="POST" action="{{ url_for('home.upload_image') }}" enctype="multipart/form-data">
+  <input type="file" name="image">
+  <button type="submit">Upload</button>
+</form>
+
+{% if uploaded_file %}
+<h2>Uploaded Image:</h2>
+<img src="{{ url_for('home.uploaded_file', filename=uploaded_file) }}" width="640">
+{% endif %}
+
+</body>
+</html>
